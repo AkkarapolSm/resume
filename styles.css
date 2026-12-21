@@ -1,0 +1,727 @@
+:root {
+  --navy: #323b4c;
+  --navy-dark: #252c39;
+  --sidebar-bg: #e9ecf0;
+  --page-bg: #dfe3e8;
+  --surface: #ffffff;
+  --text-main: #2d343e;
+  --text-muted: #525c6a;
+  --line-dark: #323b4c;
+  --line-soft: #9aa4b2;
+  --badge-bg: #e2e7ee;
+  --accent-link: #1f4f82;
+  --font-heading: "Montserrat", "Noto Sans Thai", Arial, sans-serif;
+  --font-body: "Open Sans", "Noto Sans Thai", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 16px 40px;
+}
+
+body.is-thai {
+  line-height: 1.62;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-link);
+  text-decoration: underline;
+}
+
+/* Floating Toolbar */
+.toolbar {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(37, 44, 57, 0.12);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.lang-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 44, 57, 0.18);
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.print-btn:hover {
+  background: var(--navy-dark);
+}
+
+.print-btn:active {
+  transform: translateY(1px);
+}
+
+.print-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* Main Resume Sheet */
+.resume-sheet {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--surface);
+  box-shadow: 0 12px 36px rgba(24, 30, 42, 0.16);
+  overflow: hidden;
+}
+
+/* Dark Slate Top Banner */
+.resume-header {
+  background: var(--navy);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 31% 69%;
+  min-height: 170px;
+  align-items: center;
+  padding: 28px 0 26px;
+}
+
+.header-identity {
+  padding: 0 38px 0 34px;
+}
+
+.candidate-name {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+body.is-thai .candidate-name {
+  font-size: 26px;
+  letter-spacing: 0.4px;
+}
+
+.candidate-role {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  color: #d7dee8;
+  margin: 0;
+}
+
+body.is-thai .candidate-role {
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+/* Body Grid */
+.resume-body {
+  display: grid;
+  grid-template-columns: 31% 69%;
+  align-items: stretch;
+}
+
+/* Left Sidebar */
+.sidebar {
+  background: var(--sidebar-bg);
+  padding: 0 24px 36px 26px;
+  position: relative;
+}
+
+/* Circular Avatar Overlapping Dark Header */
+.photo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: -142px;
+  margin-bottom: 26px;
+}
+
+.photo-frame {
+  width: 216px;
+  height: 216px;
+  border-radius: 50%;
+  border: 7px solid #ffffff;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.22);
+  position: relative;
+}
+
+/* Zoom slightly to crop out white margin baked inside profile.png */
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.2);
+  transform-origin: center 20%;
+  display: block;
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+  margin-bottom: 26px;
+}
+
+.sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-heading {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--navy);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--line-dark);
+  text-transform: uppercase;
+}
+
+body.is-thai .sidebar-heading {
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+/* Contact List */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.2px;
+  color: var(--text-main);
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  word-break: break-word;
+}
+
+.contact-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* Technical Skills */
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.skill-group {
+  font-size: 11.8px;
+}
+
+.skill-category {
+  font-family: var(--font-heading);
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 2px;
+}
+
+.skill-items {
+  margin: 0;
+  color: var(--text-main);
+  line-height: 1.48;
+}
+
+/* Bullet Lists (Soft Skills & Languages) */
+.bullet-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.bullet-list li::marker {
+  color: var(--navy);
+}
+
+.language-list li strong {
+  color: var(--navy);
+}
+
+/* Availability Block */
+.availability-block {
+  font-size: 12px;
+}
+
+.availability-date {
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 3px;
+}
+
+.availability-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11.6px;
+}
+
+/* Right Main Content Column */
+.main-content {
+  padding: 32px 38px 36px 34px;
+  background: var(--surface);
+}
+
+.content-section {
+  margin-bottom: 26px;
+}
+
+.content-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Header with Circular Dark Badge */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.section-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.section-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.section-heading {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--navy);
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--line-dark);
+  text-transform: uppercase;
+}
+
+body.is-thai .section-heading {
+  font-size: 15.5px;
+  letter-spacing: 0.3px;
+}
+
+/* Vertical Timeline Track Aligned Under Circular Badge */
+.timeline-track {
+  position: relative;
+  padding-left: 44px;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  left: 14.5px;
+  top: -12px;
+  bottom: 4px;
+  width: 1.5px;
+  background: var(--line-soft);
+}
+
+/* Career Objective */
+.objective-text {
+  font-size: 12.6px;
+  color: var(--text-main);
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.objective-availability {
+  font-size: 12.2px;
+  color: var(--navy);
+  margin: 0;
+}
+
+/* Timeline Items (Projects & Education) */
+.timeline-item {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -33.5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--navy);
+  z-index: 2;
+}
+
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.item-title {
+  font-family: var(--font-heading);
+  font-size: 13.4px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.item-subtitle {
+  font-weight: 600;
+  color: #3f4a5a;
+}
+
+.item-date {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.project-meta {
+  font-size: 11.6px;
+  color: var(--text-muted);
+  margin: 4px 0 7px;
+  line-height: 1.48;
+}
+
+.project-meta strong {
+  color: var(--navy);
+}
+
+.project-meta a {
+  color: var(--accent-link);
+  font-weight: 600;
+}
+
+.meta-sep {
+  margin: 0 6px;
+  color: var(--line-soft);
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.1px;
+  color: var(--text-main);
+  line-height: 1.54;
+}
+
+.detail-list li::marker {
+  color: var(--navy);
+}
+
+/* Education */
+.edu-degree {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.4px;
+  color: var(--text-main);
+  margin: 4px 0 3px;
+}
+
+.gpax-badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.edu-location {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.edu-coursework {
+  font-size: 12px;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.edu-coursework strong {
+  color: var(--navy);
+}
+
+/* Responsive (Tablet / Mobile) */
+@media (max-width: 780px) {
+  body {
+    padding: 12px 10px 28px;
+  }
+
+  .toolbar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .resume-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 20px 88px;
+    min-height: auto;
+  }
+
+  .header-spacer {
+    display: none;
+  }
+
+  .header-identity {
+    padding: 0;
+  }
+
+  .candidate-name {
+    font-size: 26px;
+  }
+
+  .resume-body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 0 22px 26px;
+  }
+
+  .photo-wrapper {
+    margin-top: -92px;
+    margin-bottom: 22px;
+  }
+
+  .photo-frame {
+    width: 178px;
+    height: 178px;
+  }
+
+  .main-content {
+    padding: 26px 20px 30px;
+  }
+
+  .timeline-track {
+    padding-left: 36px;
+  }
+
+  .timeline-dot {
+    left: -25.5px;
+  }
+}
+
+/* Print / Save PDF Styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    max-width: 100%;
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: none;
+  }
+
+  .resume-header {
+    min-height: 142px;
+    padding: 20px 0 18px;
+  }
+
+  .header-identity {
+    padding: 0 28px 0 26px;
+  }
+
+  .candidate-name {
+    font-size: 26px;
+  }
+
+  body.is-thai .candidate-name {
+    font-size: 22px;
+  }
+
+  .candidate-role {
+    font-size: 11px;
+  }
+
+  .sidebar {
+    padding: 0 18px 20px 20px;
+  }
+
+  .photo-wrapper {
+    margin-top: -116px;
+    margin-bottom: 18px;
+  }
+
+  .photo-frame {
+    width: 172px;
+    height: 172px;
+    border-width: 6px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 18px;
+  }
+
+  .contact-list,
+  .bullet-list,
+  .availability-block {
+    font-size: 10.2px;
+  }
+
+  .skill-group {
+    font-size: 10px;
+  }
+
+  .skill-category {
+    font-size: 9.8px;
+  }
+
+  .main-content {
+    padding: 20px 26px 20px 26px;
+  }
+
+  .content-section {
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-size: 13px;
+  }
+
+  .objective-text,
+  .objective-availability,
+  .detail-list,
+  .edu-degree,
+  .edu-coursework {
+    font-size: 10.2px;
+    line-height: 1.44;
+  }
+
+  .item-title {
+    font-size: 11.2px;
+  }
+
+  .project-meta {
+    font-size: 9.8px;
+  }
+
+  .timeline-item {
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+}
